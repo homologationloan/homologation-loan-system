@@ -1168,3 +1168,7 @@ body {
     padding: 12px;
   }
 }
+/* Memastikan halaman yang disembunyikan benar-benar hilang */
+[hidden] {
+    display: none !important;
+}
