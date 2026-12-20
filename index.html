@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+
+  <title>Homologation Loan</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div id="app">
+
+    <!-- LOGIN -->
+    <section id="loginPage" class="login-page">
+      <div class="login-card">
+
+        <div class="brand-icon">H</div>
+
+        <h1>HOMOLOGATION</h1>
+        <p class="subtitle">Equipment & Facility Loan System</p>
+
+        <form id="loginForm">
+
+          <label>NIK</label>
+          <input
+            type="text"
+            id="loginNik"
+            placeholder="Masukkan NIK"
+            required
+          >
+
+          <label>Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Masukkan password"
+            required
+          >
+
+          <button type="submit" class="primary-btn">
+            MASUK
+          </button>
+
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+
+        <p class="login-note">
+          Gunakan akun yang telah didaftarkan oleh Admin.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" hidden>
+
+      <header class="topbar">
+
+        <div>
+          <h2>HOMOLOGATION LOAN</h2>
+          <p>Sistem Peminjaman Alat & Tempat</p>
+        </div>
+
+        <button id="logoutBtn" class="logout-btn">
+          Keluar
+        </button>
+
+      </header>
+
+
+      <main class="container">
+
+        <div class="welcome">
+          <h2>Selamat Datang</h2>
+          <p id="userInformation">Pengguna</p>
+        </div>
+
+
+        <!-- STATISTIK -->
+        <div class="statistics">
+
+          <div class="stat-card" data-stat="total" role="button" tabindex="0">
+            <span>Total Peminjaman</span>
+            <strong id="totalLoans">0</strong>
+          </div>
+
+          <div class="stat-card" data-stat="pending" role="button" tabindex="0">
+            <span>Menunggu Persetujuan</span>
+            <strong id="pendingLoans">0</strong>
+          </div>
+
+          <div class="stat-card" data-stat="active" role="button" tabindex="0">
+            <span>Peminjaman Aktif</span>
+            <strong id="activeLoans">0</strong>
+          </div>
+          <div class="stat-card" data-stat="completed" role="button" tabindex="0">
+  <span>Peminjaman Selesai</span>
+  <strong id="completedLoans">0</strong>
+          </div>
+
+        </div>
+
+
+        <!-- MENU -->
+        <section class="panel">
+
+          <h3>Menu Peminjaman</h3>
+
+          <div class="menu-grid">
+
+            <button class="menu-card" data-page="schedule">
+              <span>📅</span>
+              <strong>Jadwal Peminjaman</strong>
+              <small>Lihat tanggal yang tersedia</small>
+            </button>
+
+            <button class="menu-card" data-page="request">
+              <span>📝</span>
+              <strong>Ajukan Peminjaman</strong>
+              <small>Isi formulir peminjaman</small>
+            </button>
+
+            <button class="menu-card" data-page="history">
+              <span>📋</span>
+              <strong>Riwayat Saya</strong>
+              <small>Lihat status pengajuan</small>
+            </button>
+
+            <button class="menu-card admin-only" data-page="admin" hidden>
+              <span>⚙️</span>
+              <strong>Panel Admin</strong>
+              <small>Kelola seluruh peminjaman</small>
+            </button>
+
+          </div>
+
+        </section>
+
+
+        <!-- KONTEN HALAMAN -->
+        <section id="contentArea" class="panel">
+
+          <h3>Informasi Peminjaman</h3>
+
+          <p>
+            Silakan pilih menu untuk melihat jadwal,
+            mengajukan peminjaman, atau memeriksa riwayat.
+          </p>
+
+        </section>
+
+      </main>
+
+      <footer>
+        HOMOLOGATION LOAN SYSTEM
+      </footer>
+
+    </section>
+
+  </div>
+
+
+  <!-- FIREBASE SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- APLIKASI -->
+  <script src="app.js"></script>
+
+</body>
+</html>

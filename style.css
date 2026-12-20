@@ -1,0 +1,1170 @@
+
+/* =================================
+   HOMOLOGATION LOAN SYSTEM
+   STYLE CSS
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #102b50;
+  --blue: #174b80;
+  --light-blue: #eaf2fb;
+  --white: #ffffff;
+  --text: #26364a;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --green: #16865b;
+  --orange: #d97706;
+  --red: #dc3545;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* LOGIN */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    #102b50,
+    #245d91
+  );
+}
+
+.login-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 28px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
+  text-align: center;
+}
+
+.brand-icon {
+  width: 65px;
+  height: 65px;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto auto 18px;
+  border-radius: 16px;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.login-card h1 {
+  font-size: 23px;
+  color: var(--navy);
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 28px;
+}
+
+.login-card form {
+  text-align: left;
+}
+
+.login-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 16px 0 7px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: var(--blue);
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+}
+
+.primary-btn:active {
+  transform: scale(.98);
+}
+
+.login-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 22px;
+}
+
+.message {
+  color: var(--red);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* HEADER */
+
+.topbar {
+  background: var(--navy);
+  color: white;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar h2 {
+  font-size: 20px;
+}
+
+.topbar p {
+  font-size: 12px;
+  margin-top: 5px;
+  color: #cbd9e9;
+}
+
+.logout-btn {
+  padding: 10px 16px;
+  background: white;
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* MAIN */
+
+.container {
+  width: 92%;
+  max-width: 1150px;
+  margin: 25px auto;
+}
+
+.welcome {
+  margin-bottom: 22px;
+}
+
+.welcome h2 {
+  font-size: 22px;
+  color: var(--navy);
+}
+
+.welcome p {
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+/* STATISTIK */
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 3px 10px rgba(0,0,0,.03);
+}
+
+.stat-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 27px;
+  color: var(--navy);
+  margin-top: 10px;
+}
+
+/* PANEL */
+
+.panel {
+  background: white;
+  border-radius: 13px;
+  padding: 22px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+}
+
+.panel h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 17px;
+}
+
+/* MENU */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.menu-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px 12px;
+  text-align: left;
+  color: var(--text);
+  transition: .2s;
+}
+
+.menu-card:hover {
+  border-color: var(--blue);
+  background: var(--light-blue);
+}
+
+.menu-card span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.menu-card strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.menu-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* FORM DAN INPUT */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+}
+
+.form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.action-btn {
+  padding: 12px 18px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.secondary-btn {
+  padding: 11px 16px;
+  background: var(--light-blue);
+  color: var(--navy);
+  border: none;
+  border-radius: 8px;
+}
+
+/* TABEL */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+th {
+  background: var(--light-blue);
+  color: var(--navy);
+}
+
+/* STATUS */
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-approved {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-rejected {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+/* KALENDER */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-day {
+  min-height: 65px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px;
+  font-size: 12px;
+}
+
+.calendar-day.available {
+  background: #e9f8ef;
+}
+
+.calendar-day.booked {
+  background: #fee2e2;
+}
+.calendar-date {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.calendar-date.available {
+    background: #e9f8ef;
+}
+
+.calendar-date.booked {
+    background: #fee2e2;
+}
+
+.calendar-date.pending {
+    background: #fef3c7;
+}
+
+.calendar-day.pending {
+  background: #fef3c7;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 25px 10px;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 700px) {
+
+  .topbar {
+    padding: 16px;
+  }
+
+  .topbar h2 {
+    font-size: 16px;
+  }
+
+  .container {
+    width: 94%;
+    margin: 18px auto;
+  }
+
+  .statistics {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-card strong {
+    font-size: 23px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+}
+
+@media (min-width: 701px) and (max-width: 950px) {
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+/* =================================
+   RESPONSIVE LAYOUT - HP & LAPTOP
+================================= */
+
+/* Mencegah elemen melebar keluar layar */
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+.container {
+  width: min(94%, 1150px);
+  margin: 24px auto;
+}
+
+/* HEADER */
+.topbar {
+  flex-wrap: wrap;
+}
+
+/* PANEL */
+.panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* FORM PEMINJAMAN DAN FORM LAIN */
+form:not(.login-card form) {
+  width: 100%;
+}
+
+#loanRequestForm label,
+#loanRequestForm input,
+#loanRequestForm select,
+#loanRequestForm textarea {
+  display: block;
+  width: 100%;
+}
+
+#loanRequestForm label {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+#loanRequestForm input,
+#loanRequestForm select,
+#loanRequestForm textarea {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+#loanRequestForm input:focus,
+#loanRequestForm textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+#loanRequestForm button {
+  margin-top: 16px;
+  max-width: 100%;
+  padding: 13px 20px;
+}
+
+/* TABEL */
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* KALENDER */
+.calendar-grid {
+  width: 100%;
+  gap: 6px;
+}
+
+.calendar-day,
+.calendar-date {
+  min-width: 0;
+  text-align: center;
+}
+
+.calendar-day {
+  min-height: 48px;
+  padding: 7px 2px;
+}
+
+.calendar-date {
+  min-height: 42px;
+  font-size: 14px;
+}
+
+/* LAPTOP DAN DESKTOP */
+@media (min-width: 951px) {
+  .container {
+    width: 92%;
+    max-width: 1150px;
+  }
+
+  .statistics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .panel {
+    padding: 24px;
+  }
+
+  #loanRequestForm {
+    max-width: 750px;
+  }
+}
+
+/* TABLET */
+@media (min-width: 701px) and (max-width: 950px) {
+  .statistics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* HP */
+@media (max-width: 700px) {
+  .container {
+    width: 94%;
+    margin: 14px auto;
+  }
+
+  .topbar {
+    padding: 14px;
+  }
+
+  .topbar h2 {
+    font-size: 17px;
+  }
+
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-card {
+    padding: 15px 10px;
+    min-width: 0;
+  }
+
+  .menu-card strong {
+    font-size: 13px;
+  }
+
+  .panel {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .panel h3 {
+    font-size: 17px;
+  }
+
+  #loanRequestForm {
+    width: 100%;
+  }
+
+  #loanRequestForm input,
+  #loanRequestForm select,
+  #loanRequestForm textarea {
+    font-size: 16px;
+  }
+
+  #loanRequestForm button {
+    width: 100%;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-day {
+    min-height: 42px;
+    font-size: 11px;
+    padding: 5px 1px;
+  }
+
+  .calendar-date {
+    min-height: 38px;
+    font-size: 13px;
+  }
+
+  footer {
+    padding: 20px 10px;
+  }
+}
+
+
+/* =================================
+   TOMBOL FORMULIR PEMINJAMAN
+================================= */
+
+#loanRequestForm button {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  margin-top: 20px;
+  background: #102b50;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 10px rgba(16, 43, 80, 0.15);
+}
+
+#loanRequestForm button:hover {
+  background: #174b80;
+}
+
+#loanRequestForm button:active {
+  transform: scale(0.98);
+}
+
+#loanRequestForm button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+
+/* =================================
+   PENYEMPURNAAN KARTU MENU
+================================= */
+
+.menu-grid {
+  align-items: stretch;
+}
+
+.menu-card {
+  min-height: 155px;
+  padding: 20px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(16, 43, 80, 0.05);
+  transition: all 0.2s ease;
+}
+
+.menu-card:hover {
+  background: #eaf2fb;
+  border-color: #174b80;
+  box-shadow: 0 6px 16px rgba(16, 43, 80, 0.10);
+  transform: translateY(-2px);
+}
+
+.menu-card span {
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.menu-card strong {
+  font-size: 15px;
+  color: #102b50;
+  line-height: 1.4;
+}
+
+.menu-card small {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+@media (max-width: 700px) {
+  .menu-card {
+    min-height: 145px;
+    padding: 16px 12px;
+  }
+
+  .menu-card span {
+    font-size: 27px;
+  }
+}
+
+
+/* =================================
+   KARTU STATISTIK
+================================= */
+
+.stat-card {
+  border-radius: 15px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(16, 43, 80, 0.05);
+}
+
+.stat-card span {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.stat-card strong {
+  font-size: 28px;
+  margin-top: 12px;
+}
+
+@media (max-width: 700px) {
+  .statistics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+    min-width: 0;
+  }
+
+  .stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stat-card span {
+    font-size: 12px;
+  }
+
+  .stat-card strong {
+    font-size: 24px;
+  }
+}
+
+/* =====================================
+   FINAL RESPONSIVE HOMOLOGATION LOAN
+   HP, TABLET, DAN LAPTOP
+===================================== */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.container {
+  width: min(94%, 1150px);
+  margin: 24px auto;
+}
+
+.panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.statistics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.menu-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.menu-card {
+  min-width: 0;
+  min-height: 145px;
+  overflow-wrap: anywhere;
+}
+
+#loanRequestForm {
+  width: 100%;
+}
+
+#loanRequestForm label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#loanRequestForm input,
+#loanRequestForm select,
+#loanRequestForm textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--text);
+}
+
+#loanRequestForm textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+#loanRequestForm button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.calendar-grid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendar-date {
+  min-width: 0;
+}
+
+.table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* LAPTOP */
+@media (min-width: 951px) {
+  .container {
+    width: min(92%, 1150px);
+    margin: 30px auto;
+  }
+
+  .panel {
+    padding: 25px;
+    margin-bottom: 25px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .statistics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* TABLET */
+@media (min-width: 701px) and (max-width: 950px) {
+  .container {
+    width: 94%;
+  }
+
+  .statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* HP */
+@media (max-width: 700px) {
+  .container {
+    width: 94%;
+    margin: 16px auto;
+  }
+
+  .topbar {
+    padding: 14px 16px;
+    flex-wrap: wrap;
+  }
+
+  .topbar h2 {
+    font-size: 17px;
+  }
+
+  .statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+    min-width: 0;
+  }
+
+  .stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .menu-card {
+    min-height: 140px;
+    padding: 15px 12px;
+  }
+
+  .menu-card strong {
+    font-size: 13px;
+  }
+
+  .menu-card small {
+    font-size: 11px;
+  }
+
+  .panel {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 14px;
+  }
+
+  .panel h3 {
+    font-size: 17px;
+  }
+
+  #loanRequestForm label {
+    font-size: 13px;
+  }
+
+  #loanRequestForm input,
+  #loanRequestForm select,
+  #loanRequestForm textarea {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-date {
+    min-height: 38px;
+    font-size: 12px;
+  }
+
+  .calendar-day {
+    min-height: 45px;
+    padding: 4px;
+    font-size: 11px;
+  }
+
+  footer {
+    padding: 20px 10px;
+  }
+}
+
+/* HP KECIL */
+@media (max-width: 380px) {
+  .menu-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .menu-card {
+    padding: 12px 9px;
+  }
+
+  .panel {
+    padding: 13px;
+  }
+
+  .calendar-grid {
+    gap: 3px;
+  }
+}
+
+/* =================================
+   PERAPIAN PANEL ADMIN
+   HP, TABLET, DAN LAPTOP
+================================= */
+
+.admin-panel {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.admin-panel label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.admin-panel input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.admin-panel input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+#saveEmployee {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--navy);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#employeeList p {
+  padding: 12px;
+  margin: 8px 0;
+  background: #f3f6fa;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#loanRequestList > div {
+  width: 100%;
+  margin: 12px 0;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+#loanRequestList button {
+  margin-top: 12px;
+  margin-right: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  background: var(--navy);
+  color: white;
+  font-weight: bold;
+}
+
+@media (min-width: 768px) {
+  .admin-panel {
+    max-width: 650px;
+  }
+
+  #loanRequestList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-panel input {
+    font-size: 14px;
+  }
+
+  #loanRequestList > div {
+    padding: 12px;
+  }
+}
