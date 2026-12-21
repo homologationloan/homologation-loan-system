@@ -1818,6 +1818,161 @@ saveBtn.addEventListener("click", async function() {
 });
 
 
+// =====================================
+// LAPORAN PEMINJAMAN EXCEL DAN PDF
+// =====================================
+
+async function ambilDataLaporan() {
+    const tanggalAwal = document.getElementById("reportStartDate").value;
+    const tanggalAkhir = document.getElementById("reportEndDate").value;
+    const pesan = document.getElementById("reportMessage");
+
+    if (!tanggalAwal || !tanggalAkhir) {
+        alert("Silakan pilih tanggal awal dan tanggal akhir.");
+        return null;
+    }
+
+    if (tanggalAwal > tanggalAkhir) {
+        alert("Tanggal awal tidak boleh melebihi tanggal akhir.");
+        return null;
+    }
+
+    pesan.textContent = "Sedang mengambil data peminjaman...";
+
+    try {
+        const snapshot = await db.collection("loanRequests").get();
+
+        const hasil = snapshot.docs
+            .map(function(doc) {
+                return doc.data();
+            })
+            .filter(function(data) {
+                const mulai = data.tanggalMulai || "";
+                const selesai = data.tanggalSelesai || "";
+
+                // Ambil peminjaman yang tanggalnya bersinggungan
+                // dengan rentang laporan yang dipilih.
+                return mulai && selesai &&
+                    mulai <= tanggalAkhir &&
+                    selesai >= tanggalAwal;
+            });
+
+        if (hasil.length === 0) {
+            pesan.textContent = "Tidak ada data pada rentang tanggal tersebut.";
+            alert("Tidak ada data peminjaman pada rentang tanggal tersebut.");
+            return null;
+        }
+
+        pesan.textContent = hasil.length + " data ditemukan.";
+        return hasil;
+
+    } catch (error) {
+        console.error("Gagal mengambil laporan:", error);
+        pesan.textContent = "Gagal mengambil data: " + error.message;
+        return null;
+    }
+}
+
+
+// DOWNLOAD EXCEL
+document.getElementById("downloadExcelBtn")
+    .addEventListener("click", async function() {
+
+    const data = await ambilDataLaporan();
+    if (!data) return;
+
+    const baris = data.map(function(d) {
+        return {
+            "Nama": d.nama || "-",
+            "NIK": d.nik || "-",
+            "Bagian": d.bagian || "-",
+            "Alat / Tempat": d.namaAlat || d.alat || d.item || d.barang || "-",
+            "Tanggal Mulai": d.tanggalMulai || "-",
+            "Tanggal Selesai": d.tanggalSelesai || "-",
+            "Jam Mulai": d.jamMulai || "-",
+            "Jam Selesai": d.jamSelesai || "-",
+            "Tujuan": d.tujuan || "-",
+            "Status": d.status || "-",
+            "Alasan Penolakan": d.alasanPenolakan || "-",
+            "Waktu Selesai Aktual": d.waktuSelesaiAktual &&
+                d.waktuSelesaiAktual.toDate
+                ? d.waktuSelesaiAktual.toDate().toLocaleString("id-ID")
+                : "-"
+        };
+    });
+
+    const worksheet = XLSX.utils.json_to_sheet(baris);
+    const workbook = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(workbook, worksheet, "Riwayat Peminjaman");
+
+    XLSX.writeFile(workbook, "Laporan_Peminjaman.xlsx");
+});
+
+
+// DOWNLOAD PDF
+document.getElementById("downloadPdfBtn")
+    .addEventListener("click", async function() {
+
+    const data = await ambilDataLaporan();
+    if (!data) return;
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("landscape", "mm", "a4");
+
+    pdf.setFontSize(15);
+    pdf.text("LAPORAN PEMINJAMAN HOMOLOGATION", 14, 15);
+
+    pdf.setFontSize(9);
+    pdf.text(
+        "Periode peminjaman: " +
+        document.getElementById("reportStartDate").value +
+        " sampai " +
+        document.getElementById("reportEndDate").value,
+        14,
+        22
+    );
+
+    const baris = data.map(function(d) {
+        const waktuSelesai = d.waktuSelesaiAktual &&
+            d.waktuSelesaiAktual.toDate
+            ? d.waktuSelesaiAktual.toDate().toLocaleString("id-ID")
+            : "-";
+
+        return [
+            d.nama || "-",
+            d.nik || "-",
+            d.bagian || "-",
+            d.namaAlat || d.alat || d.item || d.barang || "-",
+            d.tanggalMulai || "-",
+            d.tanggalSelesai || "-",
+            (d.jamMulai || "-") + " - " + (d.jamSelesai || "-"),
+            d.tujuan || "-",
+            d.status || "-",
+            d.alasanPenolakan || "-",
+            waktuSelesai
+        ];
+    });
+
+    pdf.autoTable({
+        startY: 28,
+        head: [[
+            "Nama", "NIK", "Bagian", "Alat/Tempat",
+            "Tgl Mulai", "Tgl Selesai", "Jam",
+            "Tujuan", "Status", "Alasan Ditolak", "Waktu Selesai"
+        ]],
+        body: baris,
+        styles: {
+            fontSize: 6,
+            cellPadding: 2,
+            overflow: "linebreak"
+        },
+        theme: "grid"
+    });
+
+    pdf.save("Laporan_Peminjaman.pdf");
+});
+
   loadEmployees().catch(function(error) {
     employeeList.textContent = "Gagal memuat data: " + error.message;
   });
