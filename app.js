@@ -1426,7 +1426,31 @@ admin: `
   <hr>
   <h4>Daftar Akun Karyawan</h4>
   <div id="employeeList">Memuat data...</div>
-  <hr>
+
+<hr>
+
+<div class="admin-panel">
+    <h4>Download Laporan Peminjaman</h4>
+
+    <label>Tanggal Awal Peminjaman</label>
+    <input type="date" id="reportStartDate">
+
+    <label>Tanggal Akhir Peminjaman</label>
+    <input type="date" id="reportEndDate">
+
+    <button id="downloadExcelBtn" type="button">
+        Download Excel
+    </button>
+
+    <button id="downloadPdfBtn" type="button">
+        Download PDF
+    </button>
+
+    <p id="reportMessage"></p>
+</div>
+
+<hr>
+
 <h4>Daftar Pengajuan Peminjaman</h4>
 <div id="loanRequestList">
   Memuat pengajuan...
