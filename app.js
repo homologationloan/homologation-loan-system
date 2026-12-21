@@ -745,12 +745,13 @@ async function renderAvailabilityCalendar() {
     let approvedReady = false;
     let completedReady = false;
 
+let displayedDate = new Date();
+
     function tampilkanKalender() {
         if (!approvedReady || !completedReady) return;
 
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = now.getMonth();
+        const year = displayedDate.getFullYear();
+const month = displayedDate.getMonth();
 
         const firstDay =
             new Date(year, month, 1).getDay();
@@ -764,8 +765,43 @@ async function renderAvailabilityCalendar() {
             "September", "Oktober", "November", "Desember"
         ];
 
-        let html =
-            "<h3>" + monthNames[month] + " " + year + "</h3>";
+        let html = `
+<div style="
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:15px;
+">
+    <button id="prevCalendarMonth" type="button"
+        style="
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            background:#102b50;
+            color:white;
+            font-size:18px;
+        ">
+        &#10094;
+    </button>
+
+    <h3 style="margin:0;text-align:center;">
+        ${monthNames[month]} ${year}
+    </h3>
+
+    <button id="nextCalendarMonth" type="button"
+        style="
+            padding:10px 16px;
+            border:none;
+            border-radius:8px;
+            background:#102b50;
+            color:white;
+            font-size:18px;
+        ">
+        &#10095;
+    </button>
+</div>
+`;
 
         html += "<div class='calendar-grid'>";
 
@@ -817,6 +853,53 @@ if (selesai && aktif) {
         
 
         calendar.innerHTML = html;
+// NAVIGASI BULAN KALENDER
+
+function ubahBulan(jumlah) {
+    displayedDate = new Date(
+        displayedDate.getFullYear(),
+        displayedDate.getMonth() + jumlah,
+        1
+    );
+
+    tampilkanKalender();
+}
+
+document.getElementById("prevCalendarMonth")
+    .addEventListener("click", function() {
+        ubahBulan(-1);
+    });
+
+document.getElementById("nextCalendarMonth")
+    .addEventListener("click", function() {
+        ubahBulan(1);
+    });
+
+// GESER KALENDER DI HP
+
+if (!calendar.dataset.swipeReady) {
+
+    let posisiAwal = 0;
+
+    calendar.addEventListener("touchstart", function(event) {
+        posisiAwal = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    calendar.addEventListener("touchend", function(event) {
+        const posisiAkhir = event.changedTouches[0].screenX;
+        const jarak = posisiAkhir - posisiAwal;
+
+        if (Math.abs(jarak) < 50) return;
+
+        if (jarak < 0) {
+            ubahBulan(1);
+        } else {
+            ubahBulan(-1);
+        }
+    }, { passive: true });
+
+    calendar.dataset.swipeReady = "true";
+}
       const legenda = document.createElement("div");
 
 legenda.style.display = "flex";
